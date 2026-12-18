@@ -59,6 +59,9 @@ results/                  released result tables behind the paper
   a1_official_dmn.csv     official DMN release on ImageNet-A/R against its
                           seven-template zero-shot baseline
   a2_official_transclip.csv  official TransCLIP release on ImageNet-A/R
+  bench_table_105.csv     transcribed TTA-VLM benchmark table (7 methods x 15
+                          datasets, CLIP-ResNet50) used for the worked correction
+  bench_table_summary.csv pooled / within-method / per-method statistics of it
   t3a_diagnosis.csv       T3A buffer diagnosis (purity, displacement, keep-all)
   mp_correction.csv       noise-edge factor per domain
   mp_screen_summary.csv   summary of the noise-edge screen
