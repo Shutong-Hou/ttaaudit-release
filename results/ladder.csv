@@ -1,0 +1,5 @@
+tier,ho,insample,ratio
+"shared mean $C$ means, first order",5.4294,14.075,2.5924
+"shared covariance one $d\times d$: OGA, ADAPT",5.959,16.2083,2.72
+class-specific $C$ covariances: QDA rule,0.8322,8.462,10.1682
+class-specific official encoder: OGA,0.742,12.582,16.9569
