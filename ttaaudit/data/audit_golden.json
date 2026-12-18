@@ -1,0 +1,15 @@
+{
+  "version": "0.1.0",
+  "tolerance": 0.02,
+  "n_natural": 10,
+  "n_cifar": 4,
+  "cs_heldout_mean": 0.83,
+  "cs_insample_mean": 8.46,
+  "total_heldout_mean": 6.26,
+  "shared_gain_mean": 5.43,
+  "cs_heldout_max": 1.54,
+  "cifar_all_negative": true,
+  "corruption_types": 19,
+  "corruption_measurements": 152,
+  "corruption_all_negative": true
+}

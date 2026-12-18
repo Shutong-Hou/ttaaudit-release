@@ -1,0 +1,15 @@
+domain,family,n_test,C,n_c,zs,shared_gain,cs_heldout,cs_insample,total_heldout
+ImageNet-R,natural,30000,200,150.0,70.69,5.47,1.16,18.42,6.64
+ImageNet-A,natural,7500,200,37.5,43.17,9.73,0.23,17.05,9.96
+OfficeHome-Art,natural,2427,65,37.3,81.3,-1.1,0.2,1.77,-0.91
+OfficeHome-Clipart,natural,4365,65,67.2,61.04,15.58,1.35,9.12,16.93
+OfficeHome-Product,natural,4439,65,68.3,86.6,7.22,1.03,2.43,8.25
+OfficeHome-Real_World,natural,4357,65,67.0,87.17,2.55,0.24,3.37,2.79
+DomainNet-real,natural,31196,64,487.4,91.53,1.38,0.81,5.96,2.19
+DomainNet-clipart,natural,7355,64,114.9,84.43,3.87,0.62,6.3,4.49
+DomainNet-sketch,natural,11642,64,181.9,81.82,4.87,1.54,8.41,6.41
+DomainNet-painting,natural,14013,64,219.0,79.93,4.71,1.15,11.74,5.86
+CIFAR-10 test,cifar,,10,1000.0,,,-1.86,,
+CIFAR-100 test,cifar,,100,100.0,,,-3.09,,
+CIFAR-100 train,cifar,,100,500.0,,,-2.18,,
+CIFAR-10 train,cifar,,10,2500.0,,,-1.18,,
