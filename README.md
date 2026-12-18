@@ -14,7 +14,9 @@ No author-identifying information is included.
    held-out reading is the inflation. On ten natural domains the
    class-specific term reads `+8.46` in sample and `+0.83` held out
    (`10.2x`), and the mean is equivalent to zero within `+-1.5` points
-   (largest domain `+1.54`).
+   (largest domain `+1.54`). Re-extracted with the official OpenAI CLIP
+   encoder (QuickGELU) on the same ten domains, the term reads `+5.04` in
+   sample and `+0.67` held out (`7.5x`, largest domain `+1.33`).
 2. **Within-method reporting rule.** Score the difficulty--benefit
    correlation within method/protocol, not pooled: on the 126-point corpus
    the pooled Spearman correlation is `-0.480` against `-0.120` within
@@ -52,6 +54,11 @@ ttaaudit/                 the package
 results/                  released result tables behind the paper
   qg_split_summary.csv    official-encoder (OpenAI CLIP QuickGELU) split-half
                           audit, ten domains (per-domain CSVs alongside)
+  official_oga.csv        official OGA release vs our re-implementation
+                          (ImageNet-R)
+  a1_official_dmn.csv     official DMN release on ImageNet-A/R against its
+                          seven-template zero-shot baseline
+  a2_official_transclip.csv  official TransCLIP release on ImageNet-A/R
   t3a_diagnosis.csv       T3A buffer diagnosis (purity, displacement, keep-all)
   mp_correction.csv       noise-edge factor per domain
   mp_screen_summary.csv   summary of the noise-edge screen
