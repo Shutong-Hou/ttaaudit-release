@@ -7,15 +7,13 @@ Test-Time Adaptation*.
 The toolkit tests two numbers that TTA papers report: the **oracle gain** that
 class statistics promise, and the **difficulty--benefit correlation**.
 
-From the paper directory the package runs in place:
+From the repository root the package runs in place, or install it with
+`pip install -e .`:
 
 ```
 python -m ttaaudit selftest    # verify the artefacts (9 golden checks)
 python -m ttaaudit suite       # the 10-domain benchmark report
 ```
-
-To install it (`pip install -e .`), use the release bundle copy at
-`release/toolkit/`, which carries the packaging metadata.
 
 ## Three tiers
 
