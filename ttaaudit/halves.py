@@ -119,6 +119,11 @@ def split_half_audit(features, labels, protos, seeds=(1, 2, 3, 4, 5),
 
     Returns per-seed rows plus the domain summary. ``cs_*`` values are in
     accuracy points; the caller divides by 100 if it wants fractions.
+
+    The held-out arm fits whitening, centres and the class-specific deviation
+    on one half and scores the other. The in-sample arm refits on every sample
+    it scores: the whole domain under true labels (seed-independent), or the
+    pseudo-labelled fit half when ``pseudo_labels`` is set.
     """
     if not 0.0 < float(q) <= 1.0:
         raise ValueError("q must be in (0, 1]")
@@ -131,6 +136,19 @@ def split_half_audit(features, labels, protos, seeds=(1, 2, 3, 4, 5),
     classes = int(p.shape[0])
     ids = list(range(classes))
     alphas = list(alphas) if alphas is not None else [round(0.1 * i, 1) for i in range(11)]
+
+    # In-sample control. With true labels the paper's oracle refits the
+    # statistics on the whole domain and scores the same domain, so this arm
+    # does not depend on the split seed; with pseudo-labels the deployable
+    # reading is the pseudo-labelled fit half scored against its true labels.
+    acc_is_fixed = None
+    if not pseudo_labels:
+        a_i, centers_i, deltas_i = _fit(f, y, ids)
+        w_i, v_i = _eig(deltas_i, ids)
+        z_is_fixed = f @ a_i
+        acc_is_fixed = {al: float((_scores(z_is_fixed, centers_i, w_i, v_i, al)
+                                   .argmin(axis=1) == y).mean())
+                        for al in alphas}
 
     rows = []
     for seed in seeds:
@@ -154,12 +172,15 @@ def split_half_audit(features, labels, protos, seeds=(1, 2, 3, 4, 5),
         a, centers, deltas = _fit(f[fi], y_fit, ids)
         w, v = _eig(deltas, ids)
         z_ho = f[ti] @ a
-        z_is = f[fi] @ a
 
-        acc = {}
-        for tag, zz, yy in (("ho", z_ho, y[ti]), ("is", z_is, y[fi])):
-            acc[tag] = {al: float((_scores(zz, centers, w, v, al).argmin(axis=1) == yy).mean())
-                        for al in alphas}
+        acc = {"ho": {al: float((_scores(z_ho, centers, w, v, al).argmin(axis=1)
+                                 == y[ti]).mean()) for al in alphas}}
+        if pseudo_labels:
+            z_is = f[fi] @ a
+            acc["is"] = {al: float((_scores(z_is, centers, w, v, al).argmin(axis=1)
+                                    == y[fi]).mean()) for al in alphas}
+        else:
+            acc["is"] = acc_is_fixed
         best_ho = max(acc["ho"], key=acc["ho"].get)
         best_is = max(acc["is"], key=acc["is"].get)
         rows.append({

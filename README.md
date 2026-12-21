@@ -16,7 +16,9 @@ No author-identifying information is included.
    (`10.2x`), and the mean is equivalent to zero within `+-1.5` points
    (largest domain `+1.54`). Re-extracted with the official OpenAI CLIP
    encoder (QuickGELU) on the same ten domains, the term reads `+5.04` in
-   sample and `+0.67` held out (`7.5x`, largest domain `+1.33`).
+   sample and `+0.67` held out (`7.5x`, largest domain `+1.33`). The in-sample
+   arm refits on every sample it scores: the whole domain under true labels,
+   or the pseudo-labelled fit half with `--pseudo`.
 2. **Within-method reporting rule.** Score the difficulty--benefit
    correlation within method/protocol, not pooled: on the 126-point corpus
    the pooled Spearman correlation is `-0.480` against `-0.120` within

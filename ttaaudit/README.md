@@ -73,7 +73,9 @@ The protocol inverts the pooled spectrum down to a relative floor of
 $10^{-3}\lambda_{\max}$ (399--460 of the 512 directions on the paper's
 domains), estimates the class-specific deviation with Ledoit--Wolf shrinkage and
 a zero-sum correction, sweeps the dose on a disjoint half, and reports the same
-term fitted and scored on the same samples.
+term fitted and scored on the same samples: the in-sample arm refits on the
+whole domain under true labels (seed-independent), or on the pseudo-labelled fit
+half with `--pseudo`.
 
 ## Tier 3: the released benchmark
 
