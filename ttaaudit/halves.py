@@ -130,6 +130,7 @@ def split_half_audit(features, labels, protos, seeds=(1, 2, 3, 4, 5),
     f = np.asarray(features, dtype=np.float64)
     y = np.asarray(labels)
     p = np.asarray(protos, dtype=np.float64)
+    seeds = list(seeds)
     n, d = f.shape
     if n < 2 * int(p.shape[0]):
         raise ValueError("fewer than two samples per class on average")
@@ -202,5 +203,5 @@ def split_half_audit(features, labels, protos, seeds=(1, 2, 3, 4, 5),
     summary["inflation"] = (summary["cs_is"] / summary["cs_ho"]
                             if abs(summary["cs_ho"]) > 1e-12 else float("nan"))
     return {"per_seed": rows, "summary": summary,
-            "settings": {"seeds": len(list(seeds)), "q": q,
+            "settings": {"seeds": len(seeds), "q": q,
                          "pseudo_labels": bool(pseudo_labels)}}

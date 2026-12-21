@@ -124,8 +124,8 @@ def mp_screen(in_sample, n_per_class, dim):
 
     It is a screen, not a correction. Across the ten natural domains of the
     paper ``(in sample / held out) / factor`` spans 0.19 to 3.96, so no single
-    calibration constant exists; the screened value stays within a factor of
-    five of the measured one, which is enough to flag an implausible oracle and
+    calibration constant exists; the screened value stays between 0.19 and 3.96
+    times the measured one, which is enough to flag an implausible oracle and
     not enough to replace a split-half measurement.
     """
     n_per_class, dim = float(n_per_class), float(dim)
