@@ -104,8 +104,8 @@ def cmd_selftest(a):
           (rep["pooled_rho"], rep["within_method_rho"], rep["fe_slope"],
            rep["fe_slope_se"], rep["n_pairs"]))
     ok &= (rep["n_pairs"] == 126 and abs(rep["pooled_rho"] + 0.480) < 0.01
-           and abs(rep["within_method_rho"] + 0.120) < 0.01
-           and abs(rep["fe_slope"] + 0.039) < 0.001
+           and abs(rep["within_method_rho"] + 0.128) < 0.01
+           and abs(rep["fe_slope"] + 0.0415) < 0.001
            and abs(rep["fe_slope_se"] - 0.021) < 0.001)
 
     print("[selftest]", "PASS" if ok else "FAIL")

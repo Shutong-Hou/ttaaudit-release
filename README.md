@@ -15,13 +15,13 @@ No author-identifying information is included.
    class-specific term reads `+8.46` in sample and `+0.83` held out
    (`10.2x`), and the mean is equivalent to zero within `+-1.5` points
    (largest domain `+1.54`). Re-extracted with the official OpenAI CLIP
-   encoder (QuickGELU) on the same ten domains, the term reads `+5.04` in
-   sample and `+0.67` held out (`7.5x`, largest domain `+1.33`). The in-sample
+   encoder (QuickGELU) on the same ten domains, the term reads `+7.26` in
+   sample and `+0.67` held out (`10.8x`, largest domain `+1.32`). The in-sample
    arm refits on every sample it scores: the whole domain under true labels,
    or the pseudo-labelled fit half with `--pseudo`.
 2. **Within-method reporting rule.** Score the difficulty--benefit
    correlation within method/protocol, not pooled: on the 126-point corpus
-   the pooled Spearman correlation is `-0.480` against `-0.120` within
+   the pooled Spearman correlation is `-0.480` against `-0.128` within
    method.
 
 Five reporting rules: (1) print oracle gains as an in-sample/held-out pair;
